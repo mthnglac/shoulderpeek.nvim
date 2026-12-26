@@ -85,6 +85,7 @@ end
 
 --- The line of a test about a method: `describe "#finish"`, `def test_finish`, `it("finish")`.
 function M.line_about(lines, name)
+	name = name and name:match("[^.:]+$") -- `M.finish` is tested as "finish"
 	if name then
 		local quoted = "%f[%w_]" .. vim.pesc(name) .. "%f[^%w_?!]"
 		for number, line in ipairs(lines) do

@@ -27,6 +27,9 @@ function M.serve(root, answers)
 		textDocumentSync = 1,
 		definitionProvider = answers["textDocument/definition"] ~= nil,
 		referencesProvider = answers["textDocument/references"] ~= nil,
+		declarationProvider = answers["textDocument/declaration"] ~= nil,
+		typeDefinitionProvider = answers["textDocument/typeDefinition"] ~= nil,
+		implementationProvider = answers["textDocument/implementation"] ~= nil,
 	}
 	local function cmd()
 		local closing = false
