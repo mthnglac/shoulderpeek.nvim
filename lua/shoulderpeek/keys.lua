@@ -1,5 +1,6 @@
 -- The code window shows real buffers, which may be open in other windows too. The keys therefore exist only
--- while the cursor is in the peek window; a mapping the buffer already had comes back afterwards.
+-- while the cursor is in the peek window; a mapping the buffer already had comes back afterwards. So does
+-- 'modifiable': a peek is for looking, but the same file stays editable in its other windows.
 local M = {}
 
 local held
@@ -20,6 +21,7 @@ function M.release()
 	if not previous or not vim.api.nvim_buf_is_valid(previous.buf) then
 		return
 	end
+	vim.bo[previous.buf].modifiable = previous.modifiable
 	each(previous.maps, function(mode, lhs)
 		pcall(vim.api.nvim_buf_del_keymap, previous.buf, mode, lhs)
 	end)
@@ -51,8 +53,9 @@ function M.hold(buf, maps)
 			end
 		end)
 	end)
-	held = { buf = buf, maps = maps, replaced = replaced }
+	held = { buf = buf, maps = maps, replaced = replaced, modifiable = vim.bo[buf].modifiable }
 	M.set(buf, maps)
+	vim.bo[buf].modifiable = false
 end
 
 return M

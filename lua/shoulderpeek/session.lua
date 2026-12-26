@@ -82,9 +82,6 @@ end
 local function draw_code()
 	local entry, item = current(), current_item()
 	local buf = buffers.load(item.path)
-	if state.unchanged[buf] == nil then
-		state.unchanged[buf] = not vim.bo[buf].modified
-	end
 	local placement = window.split(state.area, #entry.items > 1)
 	local new = not valid(state.code_win)
 	if not new then
@@ -180,23 +177,12 @@ end
 
 -- Leaving -----------------------------------------------------------------------------------------------
 
-local function names_of_unsaved()
-	local names = {}
-	for buf, was_unchanged in pairs(state.unchanged) do
-		if was_unchanged and vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].modified then
-			names[#names + 1] = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(buf), ":.")
-		end
-	end
-	table.sort(names)
-	return names
-end
-
 --- @param keep_files boolean|nil the caller still needs the buffers
 function M.close(keep_files)
 	if not state then
 		return
 	end
-	local closing, unsaved = state, names_of_unsaved()
+	local closing = state
 	if valid(state.code_win) then
 		remember()
 		window.unstyle(state.code_win, state.origin_options)
@@ -217,10 +203,6 @@ function M.close(keep_files)
 	pcall(vim.api.nvim_buf_delete, closing.list_buf, { force = true })
 	if not keep_files then
 		buffers.clean_up()
-	end
-	if #unsaved > 0 then
-		local message = "Changed in the peek but not saved: " .. table.concat(unsaved, ", ")
-		vim.notify(message, vim.log.levels.WARN, { title = "shoulderpeek" })
 	end
 end
 
@@ -276,6 +258,12 @@ local function callers_of_selected()
 	require("shoulderpeek").callers_of(current_item())
 end
 
+local function say_read_only()
+	local key = config.options.keys.vsplit
+	local way_out = key and (", %s opens the file beside it"):format(type(key) == "table" and key[1] or key) or ""
+	vim.notify("The peek is read-only" .. way_out, vim.log.levels.INFO, { title = "shoulderpeek" })
+end
+
 local function maps()
 	local names = config.options.keys
 	return {
@@ -289,6 +277,9 @@ local function maps()
 		{ lhs = names.copy, run = copy_path, modes = { "n", "x" }, desc = "Peek: copy path and line" },
 		{ lhs = names.focus_list, run = focus("list_win"), desc = "Peek: go to the list" },
 		{ lhs = names.focus_code, run = focus("code_win"), desc = "Peek: go to the code" },
+		-- Nvim's keys for renaming and code actions. They change one file after the other and would stop at the
+		-- locked one, with half of the work done.
+		{ lhs = { "grn", "gra" }, run = say_read_only, modes = { "n", "x" }, desc = "Peek: read-only" },
 	}
 end
 
@@ -346,7 +337,6 @@ local function start(places)
 		tab = vim.api.nvim_get_current_tabpage(),
 		area = window.area(origin_win),
 		list_buf = list_buf,
-		unchanged = {}, -- by buffer: whether it had no unsaved changes when the peek first showed it
 	}
 	vim.bo[list_buf].filetype = "shoulderpeek"
 	keys.set(

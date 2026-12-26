@@ -1,4 +1,4 @@
--- Files are shown in their real buffers, so highlighting, LSP and edits work as usual. The ones that were
+-- Files are shown in their real buffers, so highlighting, LSP and git signs work as usual. The ones that were
 -- loaded only for a peek are removed again, unless they were changed or opened in the meantime.
 local M = {}
 

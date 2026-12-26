@@ -16,8 +16,9 @@ Shows definitions, references, callers and tests in one floating window with a
 history. Several results come as a list, with the code beside it. The line you
 started from stays visible.
 
-The buffers in the window are the real ones: you can edit and save them. "●" in
-the title marks unsaved changes.
+The window shows the real files, so highlighting, LSP and signs work, but it is
+read-only. To change something, open the file beside your code with <C-v>.
+"●" in the title: the file has unsaved changes.
 
 Callers come from the references of the language server and the Treesitter
 parser of the language. When the server finds no use, the name is searched as

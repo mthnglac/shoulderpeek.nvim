@@ -30,8 +30,8 @@ Named after the shoulder peek in shooters: step out for a moment, get the inform
 - **Never a wrong "unused".** When the language server finds no use, the name is searched as text, and the list
   is called "Mentions" instead.
 - **The test of a file**, at the method under the cursor, and the file of a test.
-- **Real buffers.** Edit in the window, with highlighting, LSP and git signs. Unsaved changes show as `●`, and
-  closing the window tells you about them.
+- **Real files, read-only.** With highlighting, LSP and git signs. To change something, `<C-v>` opens the file
+  beside your code. `●` in the title: the file has unsaved changes.
 - **Libraries are named**: `base.rb:42 · activerecord 8.0.2`.
 - The line you started from stays visible.
 
