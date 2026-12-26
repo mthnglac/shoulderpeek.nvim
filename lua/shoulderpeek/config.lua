@@ -1,6 +1,6 @@
 local M = {}
 
---- What `setup` takes. Everything is optional.
+--- What `setup` takes. Everything is optional; its own documentation says what each option does.
 ---@class shoulderpeek.Options
 ---@field width? number share of the screen (default: 0.8)
 ---@field height? number share of the screen; less when that would cover the line you peek from (default: 0.6)
