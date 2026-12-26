@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Someone peeking out from behind a window with code">
+  <defs>
+    <clipPath id="tile"><rect width="256" height="256" rx="56"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="256" height="256" fill="#282828"/>
+    <!-- the one who peeks: shoulder, head, helmet, eyes -->
+    <path d="M112 256v-34c0-30 22-48 50-48s56 20 56 56v26z" fill="#689d6a"/>
+    <circle cx="164" cy="124" r="50" fill="#ebdbb2"/>
+    <path d="M112 118c0-32 23-55 52-55s52 23 52 55c0 4-3 6-7 6h-90c-4 0-7-2-7-6z" fill="#8ec07c"/>
+    <rect x="150" y="113" width="74" height="13" rx="6.5" fill="#689d6a"/>
+    <circle cx="169" cy="142" r="7.5" fill="#282828"/>
+    <circle cx="197" cy="142" r="7.5" fill="#282828"/>
+    <!-- the cover: a window with code -->
+    <rect x="-20" y="44" width="164" height="232" rx="16" fill="#3c3836" stroke="#fe8019" stroke-width="8"/>
+    <g stroke-width="12" stroke-linecap="round">
+      <path d="M30 84h38" stroke="#fb4934"/>
+      <path d="M86 84h30" stroke="#fabd2f"/>
+      <path d="M46 114h54" stroke="#83a598"/>
+      <path d="M46 144h26" stroke="#d3869b"/>
+      <path d="M90 144h24" stroke="#b8bb26"/>
+      <path d="M46 174h44" stroke="#83a598"/>
+      <path d="M30 204h28" stroke="#fb4934"/>
+    </g>
+  </g>
+</svg>

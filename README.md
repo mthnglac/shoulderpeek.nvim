@@ -1,7 +1,26 @@
+<div align="center">
+
+<img src="assets/icon.svg" width="140" alt="">
+
 # shoulderpeek.nvim
 
-Look at the code behind a symbol without leaving your position. Named after the shoulder peek in shooters:
-step out for a moment, get the information, step back.
+Peek at definitions, references, callers and tests in one floating window,<br>without losing your place in Neovim.
+
+[![CI](https://github.com/mthnglac/shoulderpeek.nvim/actions/workflows/ci.yml/badge.svg)](https://github.com/mthnglac/shoulderpeek.nvim/actions/workflows/ci.yml) [![Neovim 0.13+](https://img.shields.io/badge/Neovim-0.13%2B-57A143?logo=neovim&logoColor=white)](https://neovim.io) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+</div>
+
+Named after the shoulder peek in shooters: step out for a moment, get the information, step back.
+
+**Who calls `total`?** The methods and the tests, with their code beside them:
+
+![A list of the callers of a method, grouped by file, with the code of the selected one beside it](assets/callers.png)
+
+**From definition to definition**, with the way back in the title:
+
+![A floating window below the source line, titled checkout.rb › order.rb › customer.rb:15](assets/trail.png)
+
+## Features
 
 - **One window with a history.** Go from definition to definition in the same window, back with `<C-o>`,
   forward with `<C-i>`. The title shows the way: `trip.rb › vehicle.rb › user.rb:42`.
@@ -18,7 +37,7 @@ step out for a moment, get the information, step back.
 
 ## Installation
 
-Needs Neovim 0.11 or later. With lazy.nvim:
+Needs Neovim 0.13 or later, and a language server for definitions. With lazy.nvim:
 
 ```lua
 {
@@ -93,6 +112,8 @@ require("shoulderpeek").setup({
 	},
 })
 ```
+
+`:help shoulderpeek` has all of this inside Neovim.
 
 Colors: `ShoulderpeekNormal`, `Border`, `Title`, `Library`, `Modified`, `Hint`, `Match`, `File`, `Folder`,
 `Line` and `Caller`, all with the prefix `Shoulderpeek`.

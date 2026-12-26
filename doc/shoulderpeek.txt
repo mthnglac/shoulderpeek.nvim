@@ -1,0 +1,109 @@
+*shoulderpeek.txt*  Peek at code without losing your place
+
+==============================================================================
+CONTENTS                                                        *shoulderpeek*
+
+    Introduction ......................... |shoulderpeek-introduction|
+    Commands ................................. |shoulderpeek-commands|
+    Keys in the window ........................... |shoulderpeek-keys|
+    Options ................................... |shoulderpeek-options|
+    Highlights ............................. |shoulderpeek-highlights|
+
+==============================================================================
+INTRODUCTION                                       *shoulderpeek-introduction*
+
+Shows definitions, references, callers and tests in one floating window with a
+history. Several results come as a list, with the code beside it. The line you
+started from stays visible.
+
+The buffers in the window are the real ones: you can edit and save them. "●" in
+the title marks unsaved changes.
+
+Callers come from the references of the language server and the Treesitter
+parser of the language. When the server finds no use, the name is searched as
+text in the Git repository, and the list is called "Mentions".
+
+Requires Neovim 0.13. No global keys are set: >lua
+
+    vim.keymap.set("n", "<Space>gpd", "<Cmd>Shoulderpeek definition<CR>")
+    vim.keymap.set("n", "<Space>gpc", "<Cmd>Shoulderpeek callers<CR>")
+<
+==============================================================================
+COMMANDS                                               *shoulderpeek-commands*
+
+                                                              *:Shoulderpeek*
+:Shoulderpeek {what}
+
+Each is also a function, such as `require("shoulderpeek").callers()`. Used
+inside the window they go on from there.
+
+    definition        Where the symbol under the cursor is defined.
+    declaration       Where it is declared.
+    type_definition   Where its type is defined.
+    implementation    What implements it.
+    references        Where it is used.
+    callers           The functions and tests that use it.
+    spec              The test of this file, or the file of this test.
+    resume            The peek closed last, with its history.
+    close             Closes the peek.
+
+==============================================================================
+KEYS IN THE WINDOW                                         *shoulderpeek-keys*
+
+    q                 Close.
+    <C-o>             Back.
+    <C-i>  <Tab>      Forward.
+    <CR>              Open the file in the window you came from.
+    <C-v>             Open it in a vertical split.
+    <C-x>             Open it in a horizontal split.
+    <C-t>             Open it in a tab.
+    Y                 Copy "path:line"; in Visual mode "path:from-to".
+    <C-w>h            To the list.
+    <C-w>l            To the code.
+    c                 In the list: who calls the selected one.
+
+==============================================================================
+OPTIONS                                                 *shoulderpeek-options*
+
+The defaults: >lua
+
+    require("shoulderpeek").setup({
+      width = 0.8, -- share of the screen
+      height = 0.6, -- share of the screen; less when that would cover the line you peek from
+      min_height = 12, -- lines
+      list_width = 0.35, -- share of the window
+      border = "rounded",
+      zindex = 45,
+      hints = true, -- show the keys at the bottom of the window
+      copy_path = "relative", -- "relative" to the current directory, or "absolute"
+      keys = { -- a string, a list of strings, or false for none
+        close = "q",
+        back = "<C-o>",
+        forward = { "<C-i>", "<Tab>" },
+        open = "<CR>",
+        vsplit = "<C-v>",
+        split = "<C-x>",
+        tab = "<C-t>",
+        copy = "Y",
+        focus_list = "<C-w>h",
+        focus_code = "<C-w>l",
+        callers = "c",
+      },
+    })
+<
+==============================================================================
+HIGHLIGHTS                                           *shoulderpeek-highlights*
+
+    ShoulderpeekNormal      links to Normal
+    ShoulderpeekBorder      links to |hl-FloatBorder|
+    ShoulderpeekTitle       links to Title
+    ShoulderpeekLibrary     links to Special
+    ShoulderpeekModified    links to WarningMsg
+    ShoulderpeekHint        links to Comment
+    ShoulderpeekMatch       links to |hl-Search|
+    ShoulderpeekFile        links to |hl-Directory|
+    ShoulderpeekFolder      links to Comment
+    ShoulderpeekLine        links to |hl-LineNr|
+    ShoulderpeekCaller      links to Function
+
+ vim:tw=78:ts=8:ft=help:norl:
