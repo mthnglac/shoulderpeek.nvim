@@ -122,6 +122,27 @@ describe("list", function()
 		assert.truthy(h.title():find("Mentions of finish", 1, true), h.title())
 	end)
 
+	it("stays on the selected result when nobody calls it", function()
+		vim.cmd.edit(root .. "/c.lua") -- nothing contains the name "main" but its definition
+		vim.api.nvim_win_set_cursor(0, { 2, 2 })
+		local lonely = { path = root .. "/c.lua", lnum = 2, col = 2, end_col = 6, text = "trip()" }
+		lonely.caller = { name = "main", lnum = 1, col = 9, is_test = false }
+		require("shoulderpeek.session").show("Callers", { lonely })
+		server_finds_nothing = true
+		local said
+		local notify = vim.notify
+		vim.notify = function(message)
+			said = message
+		end
+		peek.callers_of(lonely)
+		vim.wait(1000, function()
+			return said ~= nil
+		end)
+		vim.notify = notify
+		assert.are.equal("No use found, and main appears nowhere else", said)
+		assert.are.same({ "c.lua", 2, 2 }, h.here())
+	end)
+
 	it("returns from a deeper look to the list, on the same item", function()
 		peek.references()
 		h.wait_for_floats(2)

@@ -21,6 +21,16 @@ jobs:
       - name: Install plenary.nvim
         run: git clone --depth 1 https://github.com/nvim-lua/plenary.nvim ${{ runner.temp }}/plenary.nvim
 
+      - name: Build the parsers the tests need
+        run: |
+          mkdir -p ~/.local/share/nvim/site/parser
+          for parser in ruby@v0.23.1 javascript@v0.23.1; do
+            name=${parser%@*}
+            source=${{ runner.temp }}/tree-sitter-$name
+            git clone --quiet --depth 1 --branch ${parser#*@} https://github.com/tree-sitter/tree-sitter-$name $source
+            cc -shared -fPIC -I $source/src $source/src/parser.c $source/src/scanner.c -o ~/.local/share/nvim/site/parser/$name.so
+          done
+
       - name: Run tests
         env:
           PLENARY: ${{ runner.temp }}/plenary.nvim
