@@ -335,6 +335,8 @@ local function start(places)
 	M.close()
 	local origin_win = vim.api.nvim_get_current_win()
 	local list_buf = vim.api.nvim_create_buf(false, true)
+	-- Without a name, a tabline or statusline shows "[No Name]" while the cursor is in the list.
+	vim.api.nvim_buf_set_name(list_buf, ("shoulderpeek://%d/results"):format(list_buf))
 	local origin_path = vim.api.nvim_buf_get_name(vim.api.nvim_win_get_buf(origin_win))
 	state = {
 		history = places,

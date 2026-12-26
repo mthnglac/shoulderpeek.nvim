@@ -105,6 +105,12 @@ describe("list", function()
 		assert.are.same({ "b.lua", 5, 2 }, code())
 	end)
 
+	it("gives the list a name for tablines and statuslines", function()
+		peek.references()
+		h.wait_for_floats(2)
+		assert.equals("results", vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":t"))
+	end)
+
 	it("looks for the name as text when the server finds no use", function()
 		server_finds_nothing = true
 		peek.callers()
