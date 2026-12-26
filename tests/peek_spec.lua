@@ -65,7 +65,7 @@ describe("peek", function()
 		assert.truthy(h.title():find("trip.lua › vehicle.lua › engine.lua:1", 1, true))
 		h.press("<C-o>")
 		assert.are.same({ "vehicle.lua", 3, 9 }, h.here())
-		h.press("<Tab>")
+		h.press("<C-i>")
 		assert.are.same({ "engine.lua", 1, 9 }, h.here())
 	end)
 

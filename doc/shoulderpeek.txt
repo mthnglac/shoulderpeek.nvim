@@ -52,7 +52,7 @@ KEYS IN THE WINDOW                                         *shoulderpeek-keys*
 
     q                 Close.
     <C-o>             Back.
-    <C-i>  <Tab>      Forward.
+    <C-i>             Forward.
     <CR>              Open the file in the window you came from.
     <C-v>             Open it in a vertical split.
     <C-x>             Open it in a horizontal split.
@@ -79,7 +79,7 @@ The defaults: >lua
       keys = { -- a string, a list of strings, or false for none
         close = "q",
         back = "<C-o>",
-        forward = { "<C-i>", "<Tab>" },
+        forward = "<C-i>",
         open = "<CR>",
         vsplit = "<C-v>",
         split = "<C-x>",

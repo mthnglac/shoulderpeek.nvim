@@ -100,7 +100,7 @@ require("shoulderpeek").setup({
 	keys = { -- a string, a list of strings, or false for none
 		close = "q",
 		back = "<C-o>",
-		forward = { "<C-i>", "<Tab>" },
+		forward = "<C-i>",
 		open = "<CR>",
 		vsplit = "<C-v>",
 		split = "<C-x>",
