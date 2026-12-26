@@ -34,3 +34,6 @@ test-build/
 # Dependencies
 plugged/
 site/
+
+# Made by :helptags
+/doc/tags
