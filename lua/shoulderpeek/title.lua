@@ -26,7 +26,7 @@ function M.trail(names, width)
 	return text()
 end
 
---- @return table[] chunks for the title of a window
+---@return table[] chunks for the title of a window
 function M.chunks(names, path, modified, width)
 	local library = M.library(path)
 	local extra = (library and vim.fn.strdisplaywidth(library) + 3 or 0) + (modified and 2 or 0)

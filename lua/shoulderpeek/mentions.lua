@@ -4,10 +4,11 @@ local M = {}
 
 local LIMIT = 500
 
---- @param word string
---- @param path string a file of the project to search
---- @param lnum integer line to leave out: the one the question was asked on
---- @return table[] items
+--- Searches the Git repository of a file for a whole word.
+---@param word string
+---@param path string a file of the project to search
+---@param lnum integer line to leave out: the one the question was asked on
+---@return shoulderpeek.Item[]
 function M.find(word, path, lnum)
 	local root = vim.fs.root(path, ".git")
 	if not root or word == "" then

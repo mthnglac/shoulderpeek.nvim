@@ -8,7 +8,7 @@ local BORDER = 2 -- lines and columns a border takes
 -- What the peek changes in the code window.
 local STYLED = { "number", "relativenumber", "cursorline", "foldenable", "signcolumn", "winhighlight" }
 
---- @return table area { row, col, width, height }, including borders
+---@return table area { row, col, width, height }, including borders
 function M.area(source_win)
 	local options = config.options
 	local columns, lines = vim.o.columns, vim.o.lines - vim.o.cmdheight - 1 -- the status line stays visible
@@ -28,7 +28,7 @@ function M.area(source_win)
 	}
 end
 
---- @return table code, table|nil list: configurations for nvim_open_win
+---@return table code, table|nil list: configurations for nvim_open_win
 function M.split(area, with_list)
 	local options = config.options
 	local list_width = with_list and math.floor(area.width * options.list_width) or 0
@@ -65,7 +65,7 @@ local function local_options(win)
 	})
 end
 
---- @return table the options of a window that `style_code` changes
+---@return table the options of a window that `style_code` changes
 function M.options_of(win)
 	local values = {}
 	for _, name in ipairs(STYLED) do

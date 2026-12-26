@@ -4,7 +4,7 @@ local M = {}
 
 local loaded_here = {}
 
---- @return integer buffer
+---@return integer buffer
 function M.load(path)
 	local buf = vim.fn.bufadd(path)
 	if vim.api.nvim_buf_is_loaded(buf) then

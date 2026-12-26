@@ -2,8 +2,8 @@ local buffers = require("shoulderpeek.buffers")
 
 local M = {}
 
---- @param location lsp.Location|lsp.LocationLink
---- @return table|nil item { path, lnum, col, end_col, text }: line from 1, columns in bytes from 0
+---@param location lsp.Location|lsp.LocationLink
+---@return table|nil item { path, lnum, col, end_col, text }: line from 1, columns in bytes from 0
 local function to_item(location, encoding, lines_of)
 	local uri = location.targetUri or location.uri
 	if not vim.startswith(uri, "file:") then
@@ -43,7 +43,9 @@ local function collect(results)
 end
 
 --- Asks every language server of the window's buffer about the symbol under its cursor.
---- @param done fun(items: table[], problem: string|nil)
+---@param method vim.lsp.protocol.Method.ClientToServer.Request such as "textDocument/definition"
+---@param win integer
+---@param done fun(items: shoulderpeek.Item[], problem: string?) `problem` says why there can be no answer
 function M.locations(method, win, done)
 	local buf = vim.api.nvim_win_get_buf(win)
 	if #vim.lsp.get_clients({ bufnr = buf, method = method }) == 0 then

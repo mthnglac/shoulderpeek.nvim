@@ -6,7 +6,7 @@ local M = {}
 
 local FUNCTION_VALUES = { arrow_function = true, function_expression = true, ["function"] = true }
 
---- @return TSNode|nil the node with the name, when `node` defines a function
+---@return TSNode|nil the node with the name, when `node` defines a function
 local function name_of_function(node)
 	local kind = node:type()
 	local name = node:field("name")[1]
@@ -24,14 +24,14 @@ end
 -- What test frameworks call a single test, which is a call with a block and not a function.
 local TESTS = { it = true, test = true, specify = true, example = true, scenario = true }
 
---- @return boolean whether `node` is a test such as `it "finishes" do ... end`
+---@return boolean whether `node` is a test such as `it "finishes" do ... end`
 local function is_test(node, source)
 	local called = node:field("method")[1] or node:field("function")[1] or node:field("name")[1]
 	return called ~= nil and node:type():find("call") ~= nil and TESTS[vim.treesitter.get_node_text(called, source)]
 		or false
 end
 
---- @return TSNode|nil root
+---@return TSNode|nil root
 local function parse(path, lines)
 	local filetype = vim.filetype.match({ filename = path, contents = lines })
 	local language = filetype and vim.treesitter.language.get_lang(filetype)
@@ -42,7 +42,7 @@ local function parse(path, lines)
 end
 
 --- The function or test around a position. A test has no name that something else could refer to.
---- @return table|nil { name, lnum, col, is_test }
+---@return shoulderpeek.Caller?
 function M.enclosing(root, lines, lnum, col)
 	local node = root:named_descendant_for_range(lnum - 1, col, lnum - 1, col)
 	local source = table.concat(lines, "\n")
@@ -73,6 +73,8 @@ function M.enclosing_in(path, lines, lnum, col)
 end
 
 --- One item per calling function instead of one per reference. Code outside a function stays as it is.
+---@param references shoulderpeek.Item[]
+---@return shoulderpeek.Item[]
 function M.from_references(references)
 	local lines_of, roots, callers, by_key = buffers.reader(), {}, {}, {}
 	for _, reference in ipairs(references) do

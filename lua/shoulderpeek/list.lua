@@ -32,7 +32,7 @@ function M.sort(items, origin_path)
 	return sorted
 end
 
---- @return table { lines, marks, line_of (by item), item_at (by line) }
+---@return table { lines, marks, line_of (by item), item_at (by line) }
 function M.render(items)
 	local view = { lines = {}, marks = {}, line_of = {}, item_at = {} }
 	local function add(chunks)

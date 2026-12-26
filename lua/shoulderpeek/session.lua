@@ -11,6 +11,7 @@ local M = {}
 
 local GROUP = vim.api.nvim_create_augroup("shoulderpeek", { clear = true })
 
+---@type any
 local state -- nil while nothing is open
 local last -- the history of the peek closed last
 
@@ -24,7 +25,7 @@ end
 
 local function current_item()
 	local entry = current()
-	return entry.items[entry.selected]
+	return entry.items[entry.selected] --[[@as shoulderpeek.Item]]
 end
 
 --- Changes the open peek without closing it over the windows that go away on purpose.
@@ -177,7 +178,7 @@ end
 
 -- Leaving -----------------------------------------------------------------------------------------------
 
---- @param keep_files boolean|nil the caller still needs the buffers
+---@param keep_files boolean|nil the caller still needs the buffers
 function M.close(keep_files)
 	if not state then
 		return
@@ -206,7 +207,7 @@ function M.close(keep_files)
 	end
 end
 
---- @param command string|nil what makes the window for the file: "vsplit", "split", "tab split"
+---@param command string|nil what makes the window for the file: "vsplit", "split", "tab split"
 local function open_in(command)
 	return function()
 		select_item()
@@ -377,7 +378,7 @@ function M.stay()
 end
 
 --- Shows results: in the open peek when it has the cursor, else in a new one.
---- @param name string title of the list
+---@param name string title of the list
 function M.show(name, items)
 	local win = vim.api.nvim_get_current_win()
 	local inside = state and (win == state.code_win or win == state.list_win)

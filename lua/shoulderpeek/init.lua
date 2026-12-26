@@ -29,8 +29,11 @@ local function say(message, level)
 	vim.notify(message, level or vim.log.levels.INFO, { title = "shoulderpeek" })
 end
 
---- @param nothing string|fun(): table[], string, string what to say without results, or a second place to look
---- @param transform (fun(items: table[]): table[])|nil
+--- Asks the language servers and shows what they find.
+---@param method vim.lsp.protocol.Method.ClientToServer.Request such as "textDocument/definition"
+---@param title string of the list
+---@param nothing string|fun(): table[], string, string what to say without results, or a second place to look
+---@param transform? fun(items: shoulderpeek.Item[]): shoulderpeek.Item[]
 local function ask(method, title, nothing, transform)
 	local win = session.source_win()
 	local asked_in = vim.api.nvim_get_current_win()
@@ -54,18 +57,30 @@ local function ask(method, title, nothing, transform)
 	end)
 end
 
+--- Shows where the symbol under the cursor is defined, in a window over your code. Several definitions come as
+--- a list. Called inside the window it goes on from there, and `<C-o>` leads back.
+---
+--- ```lua
+--- vim.keymap.set("n", "<Space>gpd", require("shoulderpeek").definition)
+--- ```
+---@see shoulderpeek.references
+---@see shoulderpeek.resume
 function M.definition()
 	ask("textDocument/definition", "Definitions", "No definition found")
 end
 
+--- Shows where the symbol under the cursor is declared. Few language servers tell this apart from the definition.
+---@see shoulderpeek.definition
 function M.declaration()
 	ask("textDocument/declaration", "Declarations", "No declaration found")
 end
 
+--- Shows the type of the symbol under the cursor: for a variable its class, not the line that sets it.
 function M.type_definition()
 	ask("textDocument/typeDefinition", "Type definitions", "No type definition found")
 end
 
+--- Shows what implements the interface or abstract method under the cursor.
 function M.implementation()
 	ask("textDocument/implementation", "Implementations", "No implementation found")
 end
@@ -85,16 +100,22 @@ local function as_text()
 	end
 end
 
+--- Lists every use of the symbol under the cursor, with the code beside the list. When the language server finds
+--- none, the name is searched as text, and the list is called "Mentions".
+---@see shoulderpeek.callers for one entry per function instead of one per use
 function M.references()
 	ask("textDocument/references", "References", as_text())
 end
 
---- The functions that use the symbol under the cursor.
+--- Lists the functions and tests that use the symbol under the cursor. Needs a Treesitter parser for the language;
+--- uses outside of a function are shown as they are. In the list, `c` goes on to the callers of a caller.
+---@see shoulderpeek.references
 function M.callers()
 	ask("textDocument/references", "Callers", as_text(), callers.from_references)
 end
 
---- The callers of a caller, one step further up.
+--- Lists the callers of a caller, one step further up. This is what `c` does in the list.
+---@param item shoulderpeek.Item an entry of the list, with its `caller`
 function M.callers_of(item)
 	if not item.caller or item.caller.is_test then
 		say(item.caller and "Nothing calls a test" or "This line is not inside a function")
@@ -104,7 +125,8 @@ function M.callers_of(item)
 	M.callers()
 end
 
---- The test of the file, or the file of the test.
+--- Shows the test of this file, or the file of this test. Goes by the name (`user.rb`: `user_spec.rb`,
+--- `user_test.rb`) and takes the closest folder. Opens at the test of the method under the cursor if there is one.
 function M.spec()
 	local win = session.source_win()
 	local path = vim.api.nvim_buf_get_name(vim.api.nvim_win_get_buf(win))
@@ -127,11 +149,22 @@ function M.spec()
 	)
 end
 
-M.resume = session.resume
-M.close = function()
+--- Opens the peek that was closed last, at the same place and with its history. Goes to the open one, if any.
+function M.resume()
+	session.resume()
+end
+
+--- Closes the peek from anywhere, also when the cursor is in another window.
+function M.close()
 	session.close()
 end
 
+--- Changes the defaults and defines the colors. Sets no keys outside of the window.
+---
+--- ```lua
+--- require("shoulderpeek").setup({ border = "single", keys = { close = { "q", "<Esc>" } } })
+--- ```
+---@param options? shoulderpeek.Options what is left out keeps its default
 function M.setup(options)
 	config.setup(options)
 	local function define_highlights()

@@ -11,7 +11,7 @@ local FORMS = {
 }
 
 --- The names the counterpart of a file can have.
---- @return string[] names, boolean is_test
+---@return string[] names, boolean is_test
 function M.names(path)
 	local base = vim.fs.basename(path)
 	local stem, extension = base:match("^(.+)(%.[^.]+)$")
@@ -48,7 +48,7 @@ local function closeness(path, other)
 	return shared
 end
 
---- @return string[] paths, the best match first
+---@return string[] paths, the best match first
 function M.find(path)
 	local root = vim.fs.root(path, ".git")
 	local names, is_test = M.names(path)
